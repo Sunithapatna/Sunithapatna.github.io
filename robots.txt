@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sunithapatna.github.io/sitemap.xml

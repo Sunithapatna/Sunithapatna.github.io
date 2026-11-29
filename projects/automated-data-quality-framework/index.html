@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Automated Data Quality &amp; Reconciliation Framework | Case study | Sunitha Patna</title>
+  <meta name="description" content="A configuration-driven Python and SQL framework that reconciles a data migration record by record, scores data quality and shows exactly which records failed and why.">
+  <link rel="canonical" href="https://sunithapatna.github.io/projects/automated-data-quality-framework/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Automated Data Quality &amp; Reconciliation Framework | Sunitha Patna">
+  <meta property="og:description" content="A configuration-driven Python and SQL framework that reconciles a data migration record by record, scores data quality and shows exactly which records failed and why.">
+  <meta property="og:image" content="https://sunithapatna.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script>(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body class="case-study">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+<symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" /></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></symbol>
+<symbol id="i-git-branch" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15" /> <circle cx="18" cy="6" r="3" /> <circle cx="6" cy="18" r="3" /> <path d="M18 9a9 9 0 0 1-9 9" /></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /></symbol>
+<symbol id="i-brain-circuit" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /> <path d="M9 13a4.5 4.5 0 0 0 3-4" /> <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /> <path d="M3.477 10.896a4 4 0 0 1 .585-.396" /> <path d="M6 18a4 4 0 0 1-1.967-.516" /> <path d="M12 13h4" /> <path d="M12 18h6a2 2 0 0 1 2 2v1" /> <path d="M12 8h8" /> <path d="M16 8V5a2 2 0 0 1 2-2" /> <circle cx="16" cy="13" r=".5" /> <circle cx="18" cy="3" r=".5" /> <circle cx="20" cy="21" r=".5" /> <circle cx="20" cy="8" r=".5" /></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol>
+<symbol id="i-file-check-2" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="m3 15 2 2 4-4" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" /> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /> <path d="m7 16.5-4.74-2.85" /> <path d="m7 16.5 5-3" /> <path d="M7 16.5v5.17" /> <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /> <path d="m17 16.5-5-3" /> <path d="m17 16.5 4.74-2.85" /> <path d="M17 16.5v5.17" /> <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /> <path d="M12 8 7.26 5.15" /> <path d="m12 8 4.74-2.85" /> <path d="M12 13.5V8" /></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5" /> <path d="M9 8V2" /> <path d="M15 8V2" /> <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol>
+<symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../../" aria-label="Sunitha Patna, home"><span class="brand-mark" aria-hidden="true">SP</span><span class="brand-name">Sunitha Patna</span></a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <ul id="nav-menu" class="nav-menu">
+          <li><a href="../../#projects">All projects</a></li>
+          <li><a href="../../#expertise">Expertise</a></li>
+          <li><a href="../../#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="icon icon-sun"><use href="#i-sun"/></svg><svg class="icon icon-moon"><use href="#i-moon"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="container">
+        <a class="cs-back" href="../../#projects"><svg class="icon"><use href="#i-arrow-right"/></svg>All projects</a>
+        <p class="eyebrow">Data Engineering · <span class="status status-working">Working solution</span></p>
+        <h1>Automated Data Quality &amp; Reconciliation Framework</h1>
+        <p class="cs-lede">Data migrations often fail quietly: records go missing, values are converted wrongly and duplicates creep in. This framework turns validation rules into version-controlled YAML, runs them as SQL against source and target data, and produces a scored, auditable report of every exception.</p>
+        <ul class="tags"><li>Python</li><li>SQL</li><li>DuckDB</li><li>YAML</li><li>pytest</li><li>GitHub Actions</li></ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://sunithapatna.github.io/automated-data-quality-framework/demo/" target="_blank" rel="noopener">Live dashboard demo <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/Sunithapatna/automated-data-quality-framework" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Source code</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container cs-layout">
+      <aside class="cs-toc" aria-label="On this page">
+        <p class="eyebrow">On this page</p>
+        <ol>
+          <li><a href="#problem">Business problem</a></li>
+          <li><a href="#solution">Solution</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#features">Key features</a></li>
+          <li><a href="#results">Verified results</a></li>
+          <li><a href="#reading">Reading the numbers</a></li>
+          <li><a href="#stack">Technology stack</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#limitations">Limitations</a></li>
+        </ol>
+      </aside>
+      <article class="cs-body">
+        <section id="problem"><h2>Business problem</h2>
+          <p>When customer, account and transaction data moves from a legacy system into a new warehouse, teams need to prove the migration is complete and correct before anyone relies on it. Manual spot checks in spreadsheets are slow, inconsistent and leave no audit trail.</p>
+          <h3>Objectives</h3>
+          <ul>
+            <li>Reconcile every source record to the target and name missing or unexpected records.</li>
+            <li>Validate each documented transformation rule, column by column.</li>
+            <li>Express rules as configuration that analysts can read and change without writing code.</li>
+            <li>Produce one explainable quality score with dimension-level detail, plus a history of every run.</li>
+            <li>Run automatically in CI and block a release when quality falls below an agreed threshold.</li>
+          </ul>
+        </section>
+        <section id="solution"><h2>Solution</h2>
+          <p>A small Python engine reads a YAML suite, registers the source and target files as DuckDB views and generates SQL for each check. Every column is loaded as text, so a malformed date becomes a finding instead of a load failure. Each check returns the records checked, the records that failed and an exceptions query, and the generated SQL is saved with the result so any finding can be reproduced.</p>
+          <p>To prove it works, a generator creates a fictional bank's migration with a known answer: the transformation is applied correctly, then 10 kinds of defects are deliberately injected and recorded. Automated tests check that the framework finds exactly those defects, down to the affected keys.</p>
+        </section>
+        <section id="architecture"><h2>Architecture</h2><div class="cs-diagram" role="img" aria-label="Architecture: source files, target files and a YAML rule suite feed the Python engine, which builds SQL checks, runs them in DuckDB and scores them. Outputs are an HTML dashboard, exception files, run history and a CI quality gate.">
+<svg viewBox="0 0 880 330" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<text x="100" y="22" class="sub">INPUTS</text><text x="440" y="22" class="sub">ENGINE (PYTHON + DUCKDB)</text><text x="780" y="22" class="sub">OUTPUTS</text>
+<rect class="box" x="10" y="40" width="180" height="62" rx="10"/><text x="100" y="67">Source files</text><text x="100" y="86" class="sub">legacy system (CSV)</text>
+<rect class="box" x="10" y="132" width="180" height="62" rx="10"/><text x="100" y="159">Target files</text><text x="100" y="178" class="sub">warehouse (CSV)</text>
+<rect class="box key" x="10" y="224" width="180" height="62" rx="10"/><text x="100" y="251">YAML rule suite</text><text x="100" y="270" class="sub">22 checks, version-controlled</text>
+<rect class="box" x="270" y="40" width="340" height="56" rx="10"/><text x="440" y="64">Config loader and validator</text><text x="440" y="82" class="sub">variables, scenarios, fail-fast errors</text>
+<rect class="box key" x="270" y="112" width="340" height="56" rx="10"/><text x="440" y="136">Check builders: 12 check types</text><text x="440" y="154" class="sub">SQL dialects: DuckDB (run), Snowflake, Databricks (generated)</text>
+<rect class="box" x="270" y="184" width="340" height="56" rx="10"/><text x="440" y="208">DuckDB execution</text><text x="440" y="226" class="sub">failed rows exported, rule errors isolated</text>
+<rect class="box human" x="270" y="256" width="340" height="56" rx="10"/><text x="440" y="280" class="on-dark">Severity-weighted scoring</text><text x="440" y="298" class="on-dark sub">dimension, overall and record-level metrics</text>
+<rect class="box key" x="690" y="40" width="180" height="56" rx="10"/><text x="780" y="64">HTML dashboard</text><text x="780" y="82" class="sub">self-contained, light/dark</text>
+<rect class="box" x="690" y="112" width="180" height="56" rx="10"/><text x="780" y="136">Exception CSVs</text><text x="780" y="154" class="sub">every failing record</text>
+<rect class="box" x="690" y="184" width="180" height="56" rx="10"/><text x="780" y="208">Run history</text><text x="780" y="226" class="sub">DuckDB audit tables</text>
+<rect class="box" x="690" y="256" width="180" height="56" rx="10"/><text x="780" y="280">CI quality gate</text><text x="780" y="298" class="sub">GitHub Actions</text>
+<path class="arrow" d="M190 71H262"/><path class="arrow" d="M190 163C230 163 230 212 262 212"/><path class="arrow" d="M190 255C230 255 230 80 262 72"/>
+<path class="arrow" d="M440 96V108"/><path class="arrow" d="M440 168V180"/><path class="arrow" d="M440 240V252"/>
+<path class="arrow" d="M610 284C650 284 650 68 682 68"/><path class="arrow" d="M610 212C650 212 650 140 682 140"/><path class="arrow" d="M610 284C650 284 650 212 682 212"/><path class="arrow" d="M610 284H682"/>
+</svg></div></section>
+        <section id="features"><h2>Key features</h2>
+          <ul class="cs-features">
+            <li><strong>12 check types:</strong> schema, row counts, record reconciliation, transformation rules with tolerance, control totals, duplicates, nulls, data types, formats, accepted values, referential integrity and business rules.</li>
+            <li><strong>Exception reporting:</strong> every failing record is exported to CSV, with a sample and the generated SQL in the dashboard.</li>
+            <li><strong>Severity-weighted scoring</strong> across seven quality dimensions.</li>
+            <li><strong>Audit history</strong> of every run in DuckDB, shown as a trend.</li>
+            <li><strong>Quality gate:</strong> a CLI flag fails the pipeline when the score is below the threshold.</li>
+            <li><strong>Resilience:</strong> a broken rule is reported as an execution error and never stops the run.</li>
+          </ul>
+          <figure class="cs-figure"><img src="../../assets/img/projects/dqf/dashboard-overview.webp" width="1600" height="1125" alt="Dashboard showing a quality score of 93.8, 16 of 22 checks passed, 6 validation failures, 0 execution errors, 23 record failures affecting 18 distinct records, and dimension scores" loading="lazy"><figcaption>The interactive dashboard for the remediated run, generated by the framework from synthetic data.</figcaption></figure>
+          <figure class="cs-figure"><img src="../../assets/img/projects/dqf/dashboard-check-detail.webp" width="1600" height="1063" alt="Validation checks table filtered to failures, with one check expanded to show its failing records" loading="lazy"><figcaption>Selecting a check shows its failing records and the SQL that found them.</figcaption></figure>
+        </section>
+        <section id="results"><h2>Verified results</h2>
+          <p>These figures come from running the project's demo script on the included synthetic data, not from estimates.</p>
+          <div class="table-wrap"><table class="cs-table">
+            <thead><tr><th>Run</th><th>Checks passed</th><th>Validation failures</th><th>Record failures (distinct)</th><th>Quality score</th></tr></thead>
+            <tbody>
+              <tr><td>Initial load</td><td>9 of 22 (41%)</td><td>13</td><td>81 (66)</td><td>56.4</td></tr>
+              <tr><td>After remediation</td><td>16 of 22 (73%)</td><td>6</td><td>23 (18)</td><td>93.8</td></tr>
+            </tbody>
+          </table></div>
+          <ul>
+            <li>All 10 injected defect types are detected with exact counts and keys, for example 7 missing customers, 9 balance conversion errors and 11 orphaned accounts.</li>
+            <li>29,210 rows across 7 datasets are validated in about 6 seconds.</li>
+            <li>32 automated tests (unit, end-to-end and CLI) with 94% line coverage, run on Python 3.10 and 3.12 in GitHub Actions on every push.</li>
+          </ul>
+        </section>
+        <section id="reading"><h2>Reading the numbers</h2>
+          <p><strong>Quality score versus pass rate.</strong> The pass rate counts checks that passed. The quality score also weighs how badly each check failed and how important it is. After remediation, the 6 failing checks each affect a tiny share of records (for example, 3 future-dated transactions out of 12,000), so they keep part of their points. A critical check loses all its points at a 0.1% failure rate.</p>
+          <p><strong>Record failures versus distinct records.</strong> Record failures are a total across all checks, so a record that breaks two rules counts twice. Distinct records count each failing record once.</p>
+          <p><strong>Validation failures versus execution errors.</strong> A validation failure means the data broke a rule. An execution error means the check itself could not run. They are reported separately, and neither published run had any execution errors.</p>
+        </section>
+        <section id="stack"><h2>Technology stack</h2>
+          <p>Python 3.10+, DuckDB (embedded SQL engine), PyYAML, pytest, Ruff, GitHub Actions, and a self-contained HTML, CSS and JavaScript dashboard with no external libraries.</p>
+        </section>
+        <section id="security"><h2>Security &amp; data</h2>
+          <p>All data is synthetic and describes a fictional bank; generated emails use the reserved example.com domain. No credentials are needed, because DuckDB runs in-process on local files. Configuration values are inserted into SQL as escaped literals, and CI runs with read-only repository permissions.</p>
+        </section>
+        <section id="limitations"><h2>Known limitations &amp; next steps</h2>
+          <ul>
+            <li>Execution is implemented for DuckDB only. Snowflake and Databricks SQL is generated and unit-tested, but has not been run against live Snowflake, Databricks or Microsoft Fabric environments.</li>
+            <li>Inputs are CSV files. Database connectors, Parquet and Delta inputs are planned.</li>
+            <li>Scoring thresholds are opinionated defaults that should be agreed with data owners.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-wrap"><p>© <span data-year>2026</span> Sunitha Patna · Ontario, Canada</p><p class="footer-note">All portfolio projects use synthetic data. No employer code, client information or confidential material is used.</p></div></footer>
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>
