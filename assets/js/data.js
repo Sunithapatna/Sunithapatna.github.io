@@ -78,7 +78,7 @@ window.SITE_DATA = {
       summary: "Configuration-driven Python and SQL framework that reconciles a data migration record by record, scores data quality and shows exactly which records failed and why.",
       problem: "Migrations fail quietly: records go missing, values are converted wrongly and duplicates creep in, and manual spot checks leave no audit trail.",
       solution: "Validation rules in version-controlled YAML are turned into SQL, run in DuckDB against source and target data, scored by severity and published as an interactive dashboard, with a CI quality gate.",
-      results: ["All 10 injected defect types detected with exact counts", "Quality score 56.4 → 93.8 after remediation", "32 tests, 94% coverage, CI on every push"],
+      results: ["All 10 injected defect types detected with exact counts", "Quality score 56.4 → 93.8 after remediation", "32 tests, 95% coverage, CI on every push"],
       limitations: "Runs on DuckDB; Snowflake and Databricks SQL is generated but not run on live platforms.",
       tech: ["Python", "SQL", "DuckDB", "GitHub Actions"],
       image: "assets/img/projects/dqf/dashboard-overview.webp",
