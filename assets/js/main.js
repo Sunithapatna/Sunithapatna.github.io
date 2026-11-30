@@ -132,7 +132,11 @@
     if (p.demo) linksRow.appendChild(el("a", { class: "btn btn-ghost", href: p.demo, target: "_blank", rel: "noopener" }, [document.createTextNode("Live demo "), icon("arrow-up-right")]));
     if (p.repo) linksRow.appendChild(el("a", { class: "btn btn-ghost", href: p.repo, target: "_blank", rel: "noopener" }, [icon("github"), document.createTextNode("Source code")]));
     return el("article", { class: "project" + (p.featured ? " featured" : ""), "data-category": p.category, "data-tech": (p.tech || []).join("|") }, [
-      p.image ? el("div", { class: "project-media" }, [el("img", { src: p.image, alt: p.imageAlt || p.title + " screenshot", loading: "lazy" })]) : null,
+      p.image ? el("div", { class: "project-media" }, [
+        p.caseStudy
+          ? el("a", { href: p.caseStudy, "aria-label": "Read the case study: " + p.title }, [el("img", { src: p.image, alt: p.imageAlt || p.title + " screenshot", loading: "lazy" })])
+          : el("img", { src: p.image, alt: p.imageAlt || p.title + " screenshot", loading: "lazy" })
+      ]) : null,
       el("div", { class: "project-body" }, [
         el("div", { class: "project-meta" }, [el("span", { text: p.category }), statusBadge(p.status)]),
         el("h3", { text: p.title }),
@@ -163,7 +167,9 @@
       });
       filtersBox.appendChild(b);
     });
-    renderProjects("All");
+    // index.html ships the cards pre-rendered (tools/prerender.mjs) so they are visible without JavaScript;
+    // only re-render when a filter is chosen.
+    if (!grid.querySelector(".project")) renderProjects("All");
   } else {
     filtersBox.remove();
   }
