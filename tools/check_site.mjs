@@ -34,7 +34,8 @@ function resolveLocal(from, ref) {
 // Paths served by other repositories under the same domain (project sites)
 const OTHER_REPOS = ["/automated-data-quality-framework/", "/enterprise-project-portfolio-dashboard/"];
 for (const p of pages) {
-  const html = read(p).replace(/<!--[\s\S]*?-->/g, "");
+  // Ignore comments and preconnect/dns-prefetch hints (they name hosts, not pages)
+  const html = read(p).replace(/<!--[\s\S]*?-->/g, "").replace(/<link[^>]+rel="(?:preconnect|dns-prefetch)"[^>]*>/g, "");
   for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     const ref = m[1];
     if (ref.startsWith("#")) {
