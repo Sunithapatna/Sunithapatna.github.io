@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Enterprise Project Portfolio Management Dashboard | Case study | Sunitha Patna</title>
+  <meta name="description" content="A four-page Power BI report on a star schema with 32 DAX measures, giving executives one view of portfolio health, earned value, budget, milestones, risks and staffing. Synthetic data.">
+  <link rel="canonical" href="https://sunithapatna.github.io/projects/enterprise-project-portfolio-dashboard/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Enterprise Project Portfolio Management Dashboard | Sunitha Patna">
+  <meta property="og:description" content="A four-page Power BI report on a star schema with 32 DAX measures, giving executives one view of portfolio health, earned value, budget, milestones, risks and staffing. Synthetic data.">
+  <meta property="og:image" content="https://sunithapatna.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script>(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body class="case-study">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+<symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" /></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></symbol>
+<symbol id="i-git-branch" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15" /> <circle cx="18" cy="6" r="3" /> <circle cx="6" cy="18" r="3" /> <path d="M18 9a9 9 0 0 1-9 9" /></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /></symbol>
+<symbol id="i-brain-circuit" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /> <path d="M9 13a4.5 4.5 0 0 0 3-4" /> <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /> <path d="M3.477 10.896a4 4 0 0 1 .585-.396" /> <path d="M6 18a4 4 0 0 1-1.967-.516" /> <path d="M12 13h4" /> <path d="M12 18h6a2 2 0 0 1 2 2v1" /> <path d="M12 8h8" /> <path d="M16 8V5a2 2 0 0 1 2-2" /> <circle cx="16" cy="13" r=".5" /> <circle cx="18" cy="3" r=".5" /> <circle cx="20" cy="21" r=".5" /> <circle cx="20" cy="8" r=".5" /></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol>
+<symbol id="i-file-check-2" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="m3 15 2 2 4-4" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" /> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /> <path d="m7 16.5-4.74-2.85" /> <path d="m7 16.5 5-3" /> <path d="M7 16.5v5.17" /> <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /> <path d="m17 16.5-5-3" /> <path d="m17 16.5 4.74-2.85" /> <path d="M17 16.5v5.17" /> <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /> <path d="M12 8 7.26 5.15" /> <path d="m12 8 4.74-2.85" /> <path d="M12 13.5V8" /></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5" /> <path d="M9 8V2" /> <path d="M15 8V2" /> <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol>
+<symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../../" aria-label="Sunitha Patna, home"><span class="brand-mark" aria-hidden="true">SP</span><span class="brand-name">Sunitha Patna</span></a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <ul id="nav-menu" class="nav-menu">
+          <li><a href="../../#projects">All projects</a></li>
+          <li><a href="../../#expertise">Expertise</a></li>
+          <li><a href="../../#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="icon icon-sun"><use href="#i-sun"/></svg><svg class="icon icon-moon"><use href="#i-moon"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="container">
+        <a class="cs-back" href="../../#projects"><svg class="icon"><use href="#i-arrow-right"/></svg>All projects</a>
+        <p class="eyebrow">Business Intelligence · <span class="status status-working">Working solution</span></p>
+        <h1>Enterprise Project Portfolio Management Dashboard</h1>
+        <p class="cs-lede">Portfolio reporting often means consolidating dozens of status spreadsheets into a slide deck that is out of date by the time it is presented. This Power BI report gives an executive committee and a PMO one refreshable view of portfolio health, earned value, budget, milestones, risks and staffing, built on a star schema with 32 DAX measures and checked against an independent calculation.</p>
+        <ul class="tags"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>TMDL</li><li>Dimensional modelling</li><li>Python</li><li>GitHub Actions</li></ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://sunithapatna.github.io/enterprise-project-portfolio-dashboard/demo/" target="_blank" rel="noopener">Interactive demo <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/Sunithapatna/enterprise-project-portfolio-dashboard" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Source and Power BI file</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container cs-layout">
+      <aside class="cs-toc" aria-label="On this page">
+        <p class="eyebrow">On this page</p>
+        <ol>
+          <li><a href="#problem">Business problem</a></li>
+          <li><a href="#solution">Solution</a></li>
+          <li><a href="#pages">Report pages</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#model">Data model and DAX</a></li>
+          <li><a href="#results">Verified results</a></li>
+          <li><a href="#stack">Technology stack</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#limitations">Limitations</a></li>
+        </ol>
+      </aside>
+      <article class="cs-body">
+        <section id="problem"><h2>Business problem</h2>
+          <p>A fictional organization runs about 40 change projects across five portfolios. Each project manager reports in a monthly spreadsheet, the PMO spends days consolidating them, and executives get a static deck that can't answer follow-up questions such as "which programs are driving the overrun?"</p>
+          <h3>Objectives</h3>
+          <ul>
+            <li>Show portfolio health, cost and schedule performance on one page, filterable by portfolio and month.</li>
+            <li>Forecast cost at completion and show which programs drive any overrun.</li>
+            <li>Track milestone delivery, risk exposure and staffing against plan.</li>
+            <li>Refresh from monthly data with no manual consolidation, with every figure reproducible and tested.</li>
+          </ul>
+        </section>
+        <section id="solution"><h2>Solution</h2>
+          <p>Synthetic project data is modelled as a star schema of five fact tables and five dimensions. Before loading, it passes a 22-check quality gate built with my <a href="../automated-data-quality-framework/">Automated Data Quality &amp; Reconciliation Framework</a>. Power Query loads the CSV files with explicit types and a portable folder parameter. The semantic model holds 32 documented DAX measures, and the report has four pages with portfolio and month slicers and cross-filtering.</p>
+          <p>The whole Power BI project is saved in the text-based PBIP format (TMDL model, PBIR report), so the model, measures and every visual are version-controlled and reviewable. CI rebuilds it from source, validates it against Microsoft's published schemas and runs the tests on every push.</p>
+        </section>
+        <section id="pages"><h2>Report pages</h2>
+          <figure class="cs-figure"><img src="../../assets/img/projects/eppd/01-overview.webp" width="1124" height="632" alt="Portfolio executive overview in Power BI: 27 active projects, 62 million dollar budget, CPI 0.98, SPI 0.98, 35 percent of projects red, health by portfolio, CPI and SPI trend and a project performance table" loading="lazy"><figcaption>Portfolio executive overview, in Power BI Desktop.</figcaption></figure>
+          <div class="table-wrap"><table class="cs-table wrap">
+            <thead><tr><th>Page</th><th>Answers</th></tr></thead>
+            <tbody>
+              <tr><td>Executive overview</td><td>How healthy is the portfolio? Are we on budget (CPI) and on schedule (SPI)? Which projects perform worst?</td></tr>
+              <tr><td>Financial performance</td><td>How does spend compare with the phased budget? Where does money go? What is the forecast at completion by program?</td></tr>
+              <tr><td>Schedule and milestones</td><td>How many milestones landed on time? Where are the biggest slips?</td></tr>
+              <tr><td>Risks and resources</td><td>What are the open and high risks? Are projects staffed as planned?</td></tr>
+            </tbody>
+          </table></div>
+          <figure class="cs-figure"><img src="../../assets/img/projects/eppd/02-financials.webp" width="1125" height="632" alt="Financial performance page: budget against actual spend by month, spend by cost category and forecast variance at completion by program" loading="lazy"><figcaption>Financial performance.</figcaption></figure>
+          <figure class="cs-figure"><img src="../../assets/img/projects/eppd/03-schedule.webp" width="1125" height="632" alt="Schedule and milestones page: 180 milestones due, 100 on time, 55.6 percent on time, average slip 8.2 days, slip by portfolio and milestone register" loading="lazy"><figcaption>Schedule and milestones.</figcaption></figure>
+          <figure class="cs-figure"><img src="../../assets/img/projects/eppd/04-risks.webp" width="1125" height="632" alt="Risks and resources page: 132 open risks, 30 high, open risks by category, planned against actual FTE by role and risk register" loading="lazy"><figcaption>Risks and resources.</figcaption></figure>
+          <p>No Power BI? The <a href="https://sunithapatna.github.io/enterprise-project-portfolio-dashboard/demo/" target="_blank" rel="noopener">browser demo</a> re-implements the same measures in JavaScript over the same data, and an automated test checks it against the reference values.</p>
+        </section>
+        <section id="architecture"><h2>Architecture</h2>
+          <figure class="cs-figure"><img src="../../assets/img/projects/eppd/architecture.svg" width="1140" height="330" alt="Architecture: synthetic data generator, CSV star schema, data quality gate, Power Query, TMDL semantic model with 32 DAX measures, and a four-page PBIR report. A browser demo reuses the CSV data, and GitHub Actions rebuilds and tests everything on every push." loading="lazy"></figure>
+        </section>
+        <section id="model"><h2>Data model and DAX</h2>
+          <figure class="cs-figure"><img src="../../assets/img/projects/eppd/star-schema.svg" width="1140" height="560" alt="Star schema: Project Snapshot, Budget, Milestone, Risk and Resource Allocation facts related to the Project dimension; Project rolls up to Program and Portfolio and links to Department; Date filters the snapshot and budget facts" loading="lazy"></figure>
+          <ul class="cs-features">
+            <li><strong>Semi-additive earned value:</strong> snapshot values are cumulative, so measures take each project's latest snapshot on or before the selected month instead of summing months. Selecting a month gives a true "as of" view.</li>
+            <li><strong>Ratios from totals:</strong> portfolio CPI is total earned value divided by total actual cost, so large projects carry the right weight.</li>
+            <li><strong>Estimate at completion per project:</strong> each project's budget is divided by its own CPI, then summed.</li>
+            <li><strong>Clean model:</strong> one-to-many, single-direction relationships, hidden surrogate keys, a dedicated date table and a description on every measure.</li>
+            <li><strong>Portable refresh:</strong> a DataFolder parameter and culture-safe typing mean the report refreshes on any PC.</li>
+          </ul>
+        </section>
+        <section id="results"><h2>Verified results</h2>
+          <p>The report was opened and refreshed in Power BI Desktop, and every card on all four pages was compared with an independent Python calculation. They matched. With no filters selected:</p>
+          <div class="table-wrap"><table class="cs-table">
+            <thead><tr><th>Measure</th><th>Value</th><th>Measure</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Active projects</td><td>27</td><td>Milestones on time</td><td>100 of 180 (55.6%)</td></tr>
+              <tr><td>Budget at completion</td><td>$62.1M</td><td>Average milestone slip</td><td>8.2 days</td></tr>
+              <tr><td>CPI / SPI</td><td>0.98 / 0.98</td><td>Open risks (high)</td><td>132 (30)</td></tr>
+              <tr><td>Estimate at completion</td><td>$64.0M</td><td>Staff utilization</td><td>93.5%</td></tr>
+            </tbody>
+          </table></div>
+          <p>These describe the synthetic portfolio. They show that the report calculates correctly, not any real-world business outcome.</p>
+          <ul>
+            <li>Data quality gate: 22 of 22 checks passed, score 100.0.</li>
+            <li>Report definition: 58 JSON files validated against Microsoft's Power BI schemas with 0 errors.</li>
+            <li>21 automated tests on the data, the report definition and the measure values, plus 78 browser demo values checked with 0 differences.</li>
+          </ul>
+        </section>
+        <section id="stack"><h2>Technology stack</h2>
+          <p>Power BI Desktop, Power BI Project (PBIP) with a TMDL semantic model and PBIR report, DAX, Power Query (M), Python (pandas) for data generation and the reference calculation, the Automated Data Quality Framework (DuckDB), pytest, GitHub Actions, and HTML, CSS and JavaScript for the browser demo.</p>
+        </section>
+        <section id="security"><h2>Security &amp; data</h2>
+          <p>All data is synthetic and describes a fictional organization. The report reads local CSV files only, with no gateway, cloud service, credentials or tenant details. A test fails the build if tenant names, service URLs or personal file paths appear in the report definition.</p>
+        </section>
+        <section id="limitations"><h2>Known limitations &amp; next steps</h2>
+          <ul>
+            <li>This is a local demonstration. It has not been published to the Power BI Service, so scheduled refresh, row-level security and sharing are not implemented.</li>
+            <li>The Power BI project is generated by a script, so layout changes made in Power BI Desktop must be carried back into the script.</li>
+            <li>Risk measures show current status rather than status as of a past month.</li>
+            <li>Next steps: workspace publishing with row-level security by portfolio, alternative EAC methods as a what-if parameter, and a Fabric lakehouse source.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-wrap"><p>© <span data-year>2026</span> Sunitha Patna · Ontario, Canada</p><p class="footer-note">All portfolio projects use synthetic data. No employer code, client information or confidential material is used.</p></div></footer>
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

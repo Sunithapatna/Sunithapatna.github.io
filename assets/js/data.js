@@ -86,6 +86,24 @@ window.SITE_DATA = {
       caseStudy: "projects/automated-data-quality-framework/",
       demo: "https://sunithapatna.github.io/automated-data-quality-framework/demo/",
       repo: "https://github.com/Sunithapatna/automated-data-quality-framework"
+    },
+    {
+      id: "enterprise-project-portfolio-dashboard",
+      title: "Enterprise Project Portfolio Management Dashboard",
+      category: "Business Intelligence",
+      status: "working",
+      featured: true,
+      summary: "Four-page Power BI report on a star schema with 32 DAX measures, giving executives one view of portfolio health, earned value, budget, milestones, risks and staffing across 40 projects.",
+      problem: "Portfolio status lives in dozens of monthly spreadsheets, consolidated by hand into a slide deck that is out of date when it is presented.",
+      solution: "A version-controlled Power BI project (TMDL model, PBIR report) with semi-additive earned value measures, portfolio and month slicers, a data quality gate and CI.",
+      results: ["Every card on all 4 pages matched an independent Python calculation in Power BI Desktop", "22 of 22 data quality checks passed; 58 report files schema-valid", "21 automated tests, plus a browser demo checked value by value"],
+      limitations: "Local demonstration with synthetic data; not published to the Power BI Service, so no scheduled refresh or row-level security.",
+      tech: ["Power BI", "DAX", "Power Query", "Python", "GitHub Actions"],
+      image: "assets/img/projects/eppd/01-overview.webp",
+      imageAlt: "Power BI portfolio overview showing 27 active projects, CPI 0.98, SPI 0.98, health by portfolio and a project performance table",
+      caseStudy: "projects/enterprise-project-portfolio-dashboard/",
+      demo: "https://sunithapatna.github.io/enterprise-project-portfolio-dashboard/demo/",
+      repo: "https://github.com/Sunithapatna/enterprise-project-portfolio-dashboard"
     }
   ]
 };
