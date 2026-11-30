@@ -1,0 +1,26 @@
+name: Site checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 1"   # weekly, to catch external links that stop working
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Links, metadata, Verify wording and showcase figures
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Pre-rendered project cards match data.js
+        run: node tools/prerender.mjs --check
+      - name: Internal links, metadata, privacy, Verify wording, showcase figures and external links
+        run: node tools/check_site.mjs --external --manifest https://raw.githubusercontent.com/Sunithapatna/automated-data-quality-framework/main/docs/demo/showcase.json

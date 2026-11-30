@@ -16,11 +16,23 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend. Hosted 
 | `assets/img/` | Favicon and social preview image |
 | `404.html`, `robots.txt`, `sitemap.xml` | GitHub Pages and SEO support |
 
+## Checks
+
+| Command | What it does |
+|---|---|
+| `node tools/prerender.mjs` | Writes the project cards from `assets/js/data.js` into `index.html`, so they are visible without JavaScript. Run after editing `data.js`. |
+| `node tools/check_site.mjs` | Broken internal links and anchors, page metadata, sitemap, Verify wording, privacy (no email or phone numbers) and pre-rendered cards |
+| `node tools/check_site.mjs --external --manifest <url>` | Also requests every external link and compares the figures quoted for the Data Quality Framework with its published showcase manifest |
+
+Both run in GitHub Actions on every push and weekly ([workflow](.github/workflows/site-checks.yml)).
+
 ## Adding a project
 
 1. Add an entry to `projects` in `assets/js/data.js` with `status` set to `working`, `demo` or `prototype`, plus `problem`, `solution`, `results`, `limitations`, `tech`, `repo` and optionally `demo` and `image`.
 2. Copy `projects/_template/` to `projects/<repository-name>/`, fill it in, remove its `noindex` line and set `caseStudy: "projects/<repository-name>/"` in the data entry.
 3. Add the case study URL to `sitemap.xml`.
+
+After editing `data.js`, run `node tools/prerender.mjs`.
 
 Filters are generated automatically from each project's category and technologies. Projects with `status: "building"` are listed by name only under "Currently in development".
 
