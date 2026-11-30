@@ -160,8 +160,9 @@
           </table></div>
           <ul>
             <li>All 10 injected defect types are detected with exact counts and keys, for example 7 missing customers, 9 balance conversion errors and 11 orphaned accounts.</li>
-            <li>29,210 rows across 7 datasets are validated in about 6 seconds.</li>
-            <li>32 automated tests (unit, end-to-end and CLI) with 95% line coverage, run on Python 3.10 and 3.12 in GitHub Actions on every push.</li>
+            <li>29,210 rows across 7 datasets are validated in about 4 to 6 seconds per run (measured at 4.3 seconds in a cloud Linux container and about 5 seconds on a GitHub-hosted runner; run time depends on the machine).</li>
+            <li>46 automated tests (unit, end-to-end, CLI, report rendering and showcase regression checks) with 95% line coverage, run on Python 3.10 and 3.12 in GitHub Actions on every push.</li>
+            <li>The public dashboard is published from a real run with its own manifest. CI reproduces it on every push and fails if the numbers drift, and it can never replace the dashboard with a test run.</li>
           </ul>
         </section>
         <section id="reading"><h2>Reading the numbers</h2>
@@ -184,6 +185,13 @@
         </section>
       </article>
     </div>
+  <section class="cs-cta" aria-labelledby="cta-title">
+    <div class="container">
+      <h2 id="cta-title">Planning a migration or a reporting clean-up?</h2>
+      <p>I'm open to senior Power BI, Power Platform, data and analytics roles, and to contract and consulting engagements across Canada. LinkedIn is the best way to reach me.</p>
+      <div class="cs-cta-actions"><a class="btn btn-primary" href="https://www.linkedin.com/in/sunitha-patna-97051634" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg>Connect on LinkedIn</a><a class="btn btn-ghost" href="https://sunithapatna.github.io/automated-data-quality-framework/demo/" target="_blank" rel="noopener">Open the live dashboard</a><a class="btn btn-ghost" href="https://github.com/Sunithapatna/automated-data-quality-framework" target="_blank" rel="noopener">View the source code</a><a class="btn btn-ghost" href="../../#projects">See all projects</a></div>
+    </div>
+  </section>
   </main>
 
   <footer class="site-footer"><div class="container footer-wrap"><p>© <span data-year>2026</span> Sunitha Patna · Ontario, Canada</p><p class="footer-note">All portfolio projects use synthetic data. No employer code, client information or confidential material is used.</p></div></footer>

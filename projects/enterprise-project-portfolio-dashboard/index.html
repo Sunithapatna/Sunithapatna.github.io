@@ -162,7 +162,8 @@
           <ul>
             <li>Data quality gate: 22 of 22 checks passed, score 100.0.</li>
             <li>Report definition: 58 JSON files validated against Microsoft's Power BI schemas with 0 errors.</li>
-            <li>21 automated tests on the data, the report definition and the measure values, plus 78 browser demo values checked with 0 differences.</li>
+            <li>37 automated tests on the data, the report definition, the measure values and the rounding policy, plus 78 browser demo values checked against the Python reference with 0 differences.</li>
+            <li>CPI and SPI are rounded to two decimals before they are described, so 1.00 always reads on schedule or on budget. In the browser demo, every label was checked against its displayed value under all 138 filter combinations.</li>
           </ul>
         </section>
         <section id="stack"><h2>Technology stack</h2>
@@ -181,6 +182,13 @@
         </section>
       </article>
     </div>
+  <section class="cs-cta" aria-labelledby="cta-title">
+    <div class="container">
+      <h2 id="cta-title">Need reporting your leaders can trust?</h2>
+      <p>I'm open to senior Power BI, Power Platform, data and analytics roles, and to contract and consulting engagements across Canada. LinkedIn is the best way to reach me.</p>
+      <div class="cs-cta-actions"><a class="btn btn-primary" href="https://www.linkedin.com/in/sunitha-patna-97051634" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg>Connect on LinkedIn</a><a class="btn btn-ghost" href="https://sunithapatna.github.io/enterprise-project-portfolio-dashboard/demo/" target="_blank" rel="noopener">Try the interactive demo</a><a class="btn btn-ghost" href="https://github.com/Sunithapatna/enterprise-project-portfolio-dashboard" target="_blank" rel="noopener">View the source code</a><a class="btn btn-ghost" href="../../#projects">See all projects</a></div>
+    </div>
+  </section>
   </main>
 
   <footer class="site-footer"><div class="container footer-wrap"><p>© <span data-year>2026</span> Sunitha Patna · Ontario, Canada</p><p class="footer-note">All portfolio projects use synthetic data. No employer code, client information or confidential material is used.</p></div></footer>
